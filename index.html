@@ -376,6 +376,7 @@ button { font: inherit; color: inherit; }
 .ph-row span { flex: 1; }
 .ph-row span i { display: block; height: 6px; border-radius: 4px; background: rgba(255, 255, 255, .16); }
 .ph-row span i + i { width: 60%; margin-top: 6px; background: hsla(var(--h), 75%, 62%, .55); }
+.phone > img { border-radius: 14px; }
 .tile .pv-phone { padding-top: 10%; }
 .tile .phone { border-radius: 16px; padding: 4px; }
 .tile .phone > img, .tile .phone-scr { border-radius: 12px; }
@@ -506,9 +507,8 @@ var PROJECTS = [
     title: 'Cardápio Digital',
     desc: 'Cardápio online da Don Lipe Pizzaria, pensado para o celular. Feito como freelance em Next.js, com pagamento via Mercado Pago.',
     category: 'Freelance', year: '', link: 'https://donlipepizzaria.vercel.app/', cta: 'Ver o cardápio',
-    // device: 'phone' mostra a tela dentro de um celular. Para usar um print, adicione
-    // img: 'img/cardapio.webp', w, h (retrato) — sem img, a tela é desenhada em CSS.
-    device: 'phone', hue: 24
+    // device: 'phone' mostra a tela dentro de um celular (print em retrato; sem img, a tela é desenhada em CSS).
+    device: 'phone', hue: 24, img: 'img/cardapio.webp', w: 480, h: 838
   },
   {
     title: 'Puxa Time',
@@ -559,7 +559,7 @@ function phoneCSS(p) {
     : '<div class="phone-scr"><div class="ph-hero"></div><div class="ph-chips"><i></i><i></i><i></i></div>' +
       '<div class="ph-row"><b></b><span><i></i><i></i></span></div><div class="ph-row"><b></b><span><i></i><i></i></span></div>' +
       '<div class="ph-row"><b></b><span><i></i><i></i></span></div></div>';
-  return '<div class="pv pv-phone" style="--h:' + (p.hue || 152) + '" aria-hidden="true"><div class="phone">' + screen + '</div></div>';
+  return '<div class="pv pv-phone" style="--h:' + (p.hue || 152) + '" aria-hidden="true"><div class="phone"' + (p.img ? ' style="aspect-ratio:' + p.w + ' / ' + p.h + '"' : '') + '>' + screen + '</div></div>';
 }
 function previewCSS(hue) {
   return '<div class="pv" style="--h:' + hue + '" aria-hidden="true"><div class="pv-win"><div class="pv-dots"><i></i><i></i><i></i></div>' +
