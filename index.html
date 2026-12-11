@@ -356,6 +356,32 @@ button { font: inherit; color: inherit; }
 .tile .pv { padding: 12% 10% 0; }
 .tile .pv-win { padding: 7px 8px; }
 
+/* Variante celular: para projetos pensados para o celular */
+.pv-phone { display: flex; justify-content: center; padding: 7% 0 0; }
+.phone {
+  width: min(40%, 210px); aspect-ratio: 9 / 19; flex: none;
+  border-radius: 26px; padding: 7px;
+  background: #0a0f0c; border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 24px 50px -20px hsla(var(--h), 80%, 50%, .55);
+}
+.phone > img, .phone-scr { width: 100%; height: 100%; border-radius: 20px; object-fit: cover; object-position: top; }
+.phone-scr { position: relative; overflow: hidden; background: rgba(6, 10, 8, .9); padding: 22px 9% 0; }
+.phone-scr::before { content: ""; position: absolute; left: 50%; top: 7px; width: 34%; height: 9px; margin-left: -17%; border-radius: 9px; background: #000; }
+.ph-hero { height: 22%; border-radius: 10px; background: linear-gradient(135deg, hsl(var(--h), 75%, 60%), hsla(var(--h), 75%, 40%, .35)); }
+.ph-chips { display: flex; gap: 5px; margin-top: 9%; }
+.ph-chips i { height: 9px; flex: 1; border-radius: 9px; background: rgba(255, 255, 255, .12); }
+.ph-chips i:first-child { background: hsla(var(--h), 75%, 62%, .8); }
+.ph-row { display: flex; align-items: center; gap: 7%; margin-top: 9%; }
+.ph-row b { width: 26%; aspect-ratio: 1; border-radius: 8px; background: hsla(var(--h), 60%, 55%, .28); flex: none; }
+.ph-row span { flex: 1; }
+.ph-row span i { display: block; height: 6px; border-radius: 4px; background: rgba(255, 255, 255, .16); }
+.ph-row span i + i { width: 60%; margin-top: 6px; background: hsla(var(--h), 75%, 62%, .55); }
+.tile .pv-phone { padding-top: 10%; }
+.tile .phone { border-radius: 16px; padding: 4px; }
+.tile .phone > img, .tile .phone-scr { border-radius: 12px; }
+.tile .phone-scr { padding-top: 14px; }
+.tile .phone-scr::before { top: 4px; height: 5px; }
+
 .foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--fg-muted); font-size: .84rem; }
 .foot a { color: var(--fg-body); text-underline-offset: 3px; }
 
@@ -478,15 +504,17 @@ var PROJECTS = [
   },
   {
     title: 'Cardápio Digital',
-    desc: 'Cardápio online da Don Lipe Pizzaria, feito como freelance em Next.js, com pagamento via Mercado Pago.',
-    category: 'Freelance', year: '', link: 'https://donlipepizzaria-dev.vercel.app', cta: 'Ver o cardápio',
-    hue: 24
+    desc: 'Cardápio online da Don Lipe Pizzaria, pensado para o celular. Feito como freelance em Next.js, com pagamento via Mercado Pago.',
+    category: 'Freelance', year: '', link: 'https://donlipepizzaria.vercel.app/', cta: 'Ver o cardápio',
+    // device: 'phone' mostra a tela dentro de um celular. Para usar um print, adicione
+    // img: 'img/cardapio.webp', w, h (retrato) — sem img, a tela é desenhada em CSS.
+    device: 'phone', hue: 24
   },
   {
     title: 'Puxa Time',
     desc: 'App para sortear times, feito em React Native.',
     category: 'App', year: '', link: 'https://puxatime.vercel.app', cta: 'Sortear times',
-    hue: 205
+    device: 'phone', hue: 205
   },
   {
     title: 'imgringo.dev',
@@ -525,6 +553,14 @@ function icon(name, extra) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + ICONS[name] + '</svg>';
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function phoneCSS(p) {
+  var screen = p.img
+    ? '<img src="' + (p.thumb || p.img) + '" width="' + (p.tw || p.w) + '" height="' + (p.th || p.h) + '" alt="" loading="lazy" decoding="async">'
+    : '<div class="phone-scr"><div class="ph-hero"></div><div class="ph-chips"><i></i><i></i><i></i></div>' +
+      '<div class="ph-row"><b></b><span><i></i><i></i></span></div><div class="ph-row"><b></b><span><i></i><i></i></span></div>' +
+      '<div class="ph-row"><b></b><span><i></i><i></i></span></div></div>';
+  return '<div class="pv pv-phone" style="--h:' + (p.hue || 152) + '" aria-hidden="true"><div class="phone">' + screen + '</div></div>';
+}
 function previewCSS(hue) {
   return '<div class="pv" style="--h:' + hue + '" aria-hidden="true"><div class="pv-win"><div class="pv-dots"><i></i><i></i><i></i></div>' +
     '<div class="pv-h"></div><div class="pv-l"></div><div class="pv-l s"></div><div class="pv-row"><i></i><i></i><i></i></div></div></div>';
@@ -546,7 +582,7 @@ $('links').innerHTML = LINKS.map(function (l) {
 // Faixa: itens duplicados para o loop infinito; a cópia fica oculta para leitores de tela.
 (function () {
   var tiles = PROJECTS.map(function (p) {
-    var vis = p.thumb
+    var vis = p.device === 'phone' ? phoneCSS(p) : p.thumb
       ? '<img src="' + p.thumb + '" width="' + p.tw + '" height="' + p.th + '" alt="" loading="lazy" decoding="async">'
       : previewCSS(p.hue);
     return '<div class="tile">' + vis + '<span>' + esc(p.title) + '</span></div>';
@@ -572,7 +608,7 @@ $('links').innerHTML = LINKS.map(function (l) {
 
 // Cards de projetos
 $('grid').innerHTML = PROJECTS.map(function (p, i) {
-  var media = p.img
+  var media = p.device === 'phone' ? phoneCSS(p) : p.img
     ? '<img src="' + p.img + '" srcset="' + p.thumb + ' ' + p.tw + 'w, ' + p.img + ' ' + p.w + 'w" sizes="(min-width: 600px) 604px, calc(100vw - 36px)" width="' + p.w + '" height="' + p.h + '" alt="Tela do projeto ' + esc(p.title) + '"' + (i === 0 ? '' : ' loading="lazy"') + ' decoding="async">'
     : previewCSS(p.hue);
   return '<li data-cat="' + esc(p.category) + '"><a class="card glass" href="' + esc(p.link) + '" target="_blank" rel="noopener">' +
