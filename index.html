@@ -370,7 +370,7 @@ button { font: inherit; color: inherit; }
 </style>
 </head>
 <body>
-<a class="skip" href="#projetos">Pular para os projetos</a>
+<a class="skip" href="#projetos">Pular para os links</a>
 
 <div class="bg" aria-hidden="true">
   <div class="layer l1" data-depth="0.25"></div>
@@ -406,7 +406,15 @@ button { font: inherit; color: inherit; }
     <p class="bio">Construo aplicações web completas, conectando frontend, backend e IA. Hoje sou Software Engineer II (Frontend) na KPIT, numa aplicação de IA agêntica com fluxos LangGraph. Fora dela, mantenho produtos próprios como o SmartVidros e o imgringo.dev.</p>
   </header>
 
-  <nav aria-label="Links principais">
+  <section class="section" id="projetos" aria-labelledby="proj-h">
+    <p class="eyebrow">Links</p>
+    <h2 class="h2" id="proj-h">O que eu construo</h2>
+    <div class="filters" role="group" aria-label="Filtrar links por categoria" id="filters"></div>
+    <p class="sr-only" aria-live="polite" id="filterStatus"></p>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <nav aria-label="Redes e contato" class="section">
     <ul class="links" id="links"></ul>
   </nav>
 
@@ -426,14 +434,6 @@ button { font: inherit; color: inherit; }
         <a class="text-link" id="workAlt" href="#"></a>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="projetos" aria-labelledby="proj-h">
-    <p class="eyebrow">Projetos</p>
-    <h2 class="h2" id="proj-h">Trabalho que posso mostrar</h2>
-    <div class="filters" role="group" aria-label="Filtrar projetos por categoria" id="filters"></div>
-    <p class="sr-only" aria-live="polite" id="filterStatus"></p>
-    <ul class="grid" id="grid"></ul>
   </section>
 
   <footer class="foot">
@@ -456,7 +456,6 @@ var PROFILE = {
 };
 
 var LINKS = [
-  { label: 'Portfólio completo', sub: 'monteirodev.com', href: 'https://monteirodev.com', icon: 'globe' },
   { label: 'GitHub', sub: '@opedro-monteiro', href: 'https://github.com/opedro-monteiro', icon: 'github' },
   { label: 'LinkedIn', sub: 'in/opedro-monteiro', href: 'https://www.linkedin.com/in/opedro-monteiro', icon: 'linkedin' },
   { label: 'E-mail', sub: 'pedro.oliveira@monteirodev.com', href: 'mailto:pedro.oliveira@monteirodev.com', icon: 'mail' },
@@ -466,9 +465,33 @@ var LINKS = [
 // img: caminho em /img (WebP). Sem img = prévia desenhada em CSS com o matiz "hue".
 var PROJECTS = [
   {
+    title: 'Portfólio',
+    desc: 'Projetos, trajetória e um chat com IA que responde sobre o meu trabalho.',
+    category: 'Web', year: '2026', link: 'https://monteirodev.com', cta: 'Visitar o portfólio',
+    img: 'img/portfolio.webp', w: 960, h: 600, thumb: 'img/portfolio-sm.webp', tw: 480, th: 300
+  },
+  {
+    title: 'SmartVidros',
+    desc: 'Sistema para vidraçaria: SaaS multi-tenant com orçamento guiado, estoque, PDF de orçamento e painel gerencial. Construído de ponta a ponta por mim.',
+    category: 'Produto', year: 'Em produção', link: 'https://smartvidros.framer.ai', cta: 'Conhecer o sistema',
+    img: 'img/smartvidros.webp', w: 960, h: 574, thumb: 'img/smartvidros-sm.webp', tw: 480, th: 287
+  },
+  {
+    title: 'Cardápio Digital',
+    desc: 'Cardápio online da Don Lipe Pizzaria, feito como freelance em Next.js, com pagamento via Mercado Pago.',
+    category: 'Freelance', year: '', link: 'https://donlipepizzaria-dev.vercel.app', cta: 'Ver o cardápio',
+    hue: 24
+  },
+  {
+    title: 'Puxa Time',
+    desc: 'App para sortear times, feito em React Native.',
+    category: 'App', year: '', link: 'https://puxatime.vercel.app', cta: 'Sortear times',
+    hue: 205
+  },
+  {
     title: 'imgringo.dev',
     desc: 'PWA gamificado e mobile-first que ensina a devs brasileiros o inglês do trabalho (daily, Slack, code review e entrevista) em lições de 4 minutos. Em beta aberto.',
-    category: 'Produto', year: '2026', link: 'https://imgringo.dev', cta: 'Abrir o app',
+    category: 'Produto', year: '2026', link: 'https://imgringo.dev', cta: 'Aprender inglês',
     img: 'img/imgringo.webp', w: 960, h: 519, thumb: 'img/imgringo-sm.webp', tw: 480, th: 259
   },
   {
@@ -478,22 +501,10 @@ var PROJECTS = [
     img: 'img/rag.webp', w: 960, h: 573, thumb: 'img/rag-sm.webp', tw: 480, th: 287
   },
   {
-    title: 'SmartVidros',
-    desc: 'SaaS multi-tenant para vidraçarias: orçamento guiado, estoque, PDF de orçamento e painel gerencial. Construído de ponta a ponta por mim.',
-    category: 'Produto', year: 'Em produção', link: 'https://smartvidros.framer.ai', cta: 'Ver o produto',
-    img: 'img/smartvidros.webp', w: 960, h: 574, thumb: 'img/smartvidros-sm.webp', tw: 480, th: 287
-  },
-  {
     title: 'Lion X Pro / ArchBIM',
     desc: 'Plataforma web que usa BIM e IA para apoiar a análise de projetos arquitetônicos. Pesquisa CNPq, com liderança técnica no backend, e depois meu TCC.',
     category: 'Pesquisa', year: '2023–2025', link: 'https://github.com/opedro-monteiro/backend-lion', cta: 'Ver no GitHub',
     img: 'img/lionx.webp', w: 960, h: 482, thumb: 'img/lionx-sm.webp', tw: 480, th: 241
-  },
-  {
-    title: 'MonteiroDev',
-    desc: 'Meu portfólio: projetos, trajetória e um chat com IA que responde sobre o meu trabalho.',
-    category: 'Web', year: '2026', link: 'https://monteirodev.com', cta: 'Visitar',
-    hue: 152
   }
 ];
 
@@ -562,12 +573,12 @@ $('links').innerHTML = LINKS.map(function (l) {
 // Cards de projetos
 $('grid').innerHTML = PROJECTS.map(function (p, i) {
   var media = p.img
-    ? '<img src="' + p.img + '" srcset="' + p.thumb + ' ' + p.tw + 'w, ' + p.img + ' ' + p.w + 'w" sizes="(min-width: 600px) 604px, calc(100vw - 36px)" width="' + p.w + '" height="' + p.h + '" alt="Tela do projeto ' + esc(p.title) + '" loading="lazy" decoding="async">'
+    ? '<img src="' + p.img + '" srcset="' + p.thumb + ' ' + p.tw + 'w, ' + p.img + ' ' + p.w + 'w" sizes="(min-width: 600px) 604px, calc(100vw - 36px)" width="' + p.w + '" height="' + p.h + '" alt="Tela do projeto ' + esc(p.title) + '"' + (i === 0 ? '' : ' loading="lazy"') + ' decoding="async">'
     : previewCSS(p.hue);
   return '<li data-cat="' + esc(p.category) + '"><a class="card glass" href="' + esc(p.link) + '" target="_blank" rel="noopener">' +
     '<div class="media"><div class="media-in">' + media + '</div></div>' +
     '<span class="glare" aria-hidden="true"></span>' +
-    '<div class="body"><div class="meta"><span class="cat">' + esc(p.category) + '</span><span>' + esc(p.year) + '</span></div>' +
+    '<div class="body"><div class="meta"><span class="cat">' + esc(p.category) + '</span>' + (p.year ? '<span>' + esc(p.year) + '</span>' : '') + '</div>' +
     '<h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p>' +
     '<span class="cta">' + esc(p.cta || 'Abrir') + icon('arrow') + '<span class="sr-only"> (abre em nova aba)</span></span></div></a></li>';
 }).join('');
