@@ -6,10 +6,10 @@
 <title>Pedro Monteiro · Applied AI Engineer</title>
 <meta name="description" content="Links, projetos e contato de Pedro Monteiro, Applied AI Engineer em Goiânia. Software e IA aplicada, de ponta a ponta: imgringo.dev, My RAG Profile, SmartVidros e mais.">
 <meta name="author" content="Pedro Monteiro">
-<meta name="theme-color" content="#060a08">
+<meta name="theme-color" content="#080808">
 <link rel="canonical" href="https://opedro-monteiro.github.io/my-profile-bio/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <meta property="og:type" content="profile">
@@ -46,23 +46,27 @@
 </script>
 
 <style>
+@font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
-  --bg: #060a08;
-  --fg: #eef5f0;
-  --fg-body: #c3d1c8;
-  --fg-muted: #93a69a;
-  --accent: #5ee6a8;
-  --accent-deep: #1f9d6a;
-  --on-accent: #04140c;
-  --glass: rgba(255, 255, 255, .045);
-  --glass-hi: rgba(255, 255, 255, .075);
-  --line: rgba(255, 255, 255, .1);
-  --line-hi: rgba(160, 255, 210, .28);
-  --radius: 22px;
-  --radius-sm: 14px;
+  /* Tokens do portfólio MonteiroDev */
+  --bg: #080808;
+  --surface: #0b0b0b;
+  --fg: #f4f3f1;
+  --fg-body: rgba(244, 243, 241, .72);
+  --fg-muted: rgba(244, 243, 241, .6);
+  --accent: #f5c451;
+  --on-accent: #191510;
+  --glass: rgba(255, 255, 255, .04);
+  --glass-hi: rgba(255, 255, 255, .07);
+  --line: rgba(255, 255, 255, .08);
+  --line-hi: rgba(245, 196, 81, .32);
+  --glow: rgba(245, 196, 81, .26);
+  --radius: 16px;
+  --radius-sm: 12px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 
@@ -100,31 +104,23 @@ button { font: inherit; color: inherit; }
 .bg .layer { position: absolute; inset: -14%; will-change: transform; }
 .bg .l1 {
   background:
-    radial-gradient(42% 34% at 18% 12%, rgba(46, 204, 140, .30), transparent 70%),
-    radial-gradient(38% 30% at 86% 30%, rgba(20, 184, 166, .22), transparent 72%),
-    radial-gradient(46% 36% at 40% 92%, rgba(132, 204, 22, .14), transparent 72%);
+    radial-gradient(60% 34% at 50% 0%, rgba(245, 196, 81, .16), transparent 72%),
+    radial-gradient(40% 30% at 92% 46%, rgba(245, 196, 81, .07), transparent 72%),
+    radial-gradient(50% 32% at 6% 88%, rgba(245, 196, 81, .06), transparent 72%);
 }
 .bg .l2 {
-  opacity: .5;
-  background:
-    conic-gradient(from 210deg at 62% 38%,
-      rgba(94, 230, 168, 0) 0deg, rgba(94, 230, 168, .22) 50deg,
-      rgba(45, 212, 191, .16) 110deg, rgba(190, 242, 100, .14) 170deg,
-      rgba(34, 197, 94, 0) 230deg, rgba(103, 232, 249, .14) 300deg,
-      rgba(94, 230, 168, 0) 360deg);
-  -webkit-mask-image: radial-gradient(60% 48% at 60% 40%, #000 0%, transparent 75%);
-          mask-image: radial-gradient(60% 48% at 60% 40%, #000 0%, transparent 75%);
+  background: radial-gradient(34% 22% at 70% 14%, rgba(255, 214, 120, .12), transparent 70%);
 }
 .bg .l3 {
   opacity: .55;
-  background-image: radial-gradient(rgba(200, 255, 225, .22) 1px, transparent 1.4px);
-  background-size: 24px 24px;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 10%, transparent 80%);
           mask-image: radial-gradient(70% 60% at 50% 30%, #000 10%, transparent 80%);
 }
 .bg::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(6, 10, 8, 0) 40%, rgba(6, 10, 8, .85) 100%);
+  background: linear-gradient(to bottom, rgba(8, 8, 8, 0) 40%, rgba(8, 8, 8, .9) 100%);
 }
 
 /* ---------- Contador de abertura ---------- */
@@ -161,38 +157,36 @@ button { font: inherit; color: inherit; }
   width: 64px; height: 64px; flex: none;
   border-radius: 50%;
   border: 1px solid var(--line-hi);
-  background: #0d1712;
+  background: var(--surface);
   object-fit: cover;
 }
 .who { min-width: 0; }
 .name { margin: 0; font-size: 1.05rem; font-weight: 650; letter-spacing: -.01em; }
-.role { margin: 2px 0 0; font-size: .86rem; color: var(--fg-muted); }
+.role span { white-space: nowrap; }
+.role { margin: 4px 0 0; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); }
 .status {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 22px; padding: 6px 12px 6px 10px;
-  font-size: .8rem; color: var(--fg-body);
-  border: 1px solid var(--line); border-radius: 999px; background: var(--glass);
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 24px;
+  font: 500 11px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(244, 243, 241, .65);
 }
 .status i {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(94, 230, 168, .6);
-  animation: ping 2.4s var(--ease) infinite;
+  width: 8px; height: 8px; border-radius: 50%; background: #34d399;
+  box-shadow: 0 0 10px 2px rgba(52, 211, 153, .6);
 }
-@keyframes ping { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(1.6); opacity: .35; } 100% { transform: scale(1); opacity: 1; } }
 
 .title {
   margin: 18px 0 0;
   font-size: clamp(2.35rem, 10.5vw, 4.1rem);
   line-height: 1.02;
-  letter-spacing: -.045em;
-  font-weight: 760;
+  letter-spacing: -.035em;
+  font-weight: 700;
   text-wrap: balance;
 }
 .title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
 .title .w > span { display: inline-block; }
 .title .hl {
-  background: linear-gradient(100deg, #b8ffd9 0%, var(--accent) 45%, #7dd3fc 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--accent);
 }
 .js .title .w > span { transform: translateY(105%); animation: rise .8s var(--ease) forwards; animation-delay: calc(var(--i) * 70ms + 80ms); }
 .js.intro .title .w > span { animation-delay: calc(var(--i) * 70ms + 820ms); }
@@ -208,7 +202,6 @@ button { font: inherit; color: inherit; }
   min-height: 58px; padding: 12px 16px;
   border: 1px solid var(--line); border-radius: var(--radius-sm);
   background: var(--glass);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   text-decoration: none;
   transition: transform .25s var(--ease), border-color .25s, background-color .25s;
 }
@@ -234,7 +227,7 @@ button { font: inherit; color: inherit; }
   width: 188px; height: 116px; flex: none;
   border-radius: 14px; overflow: hidden;
   border: 1px solid var(--line);
-  background: #0c1410;
+  background: var(--surface);
 }
 .tile img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .tile span {
@@ -246,21 +239,21 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Seções ---------- */
 .section { margin-top: 44px; }
-.eyebrow { margin: 0; font: 600 .74rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.eyebrow { margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(244, 243, 241, .65); }
 .h2 { margin: 10px 0 0; font-size: clamp(1.6rem, 6.4vw, 2.1rem); line-height: 1.1; letter-spacing: -.03em; }
 
 .glass {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
-  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  background: rgba(17, 17, 17, .72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 
 /* Trabalhe comigo */
 .work { position: relative; padding: 24px 20px 22px; overflow: hidden; }
 .work::before {
   content: ""; position: absolute; right: -30%; top: -60%; width: 90%; height: 160%;
-  background: radial-gradient(closest-side, rgba(94, 230, 168, .22), transparent);
+  background: radial-gradient(closest-side, rgba(245, 196, 81, .14), transparent);
   pointer-events: none;
 }
 .work p { position: relative; margin: 10px 0 0; color: var(--fg-body); }
@@ -272,7 +265,7 @@ button { font: inherit; color: inherit; }
   border-radius: 999px; border: 0;
   background: var(--accent); color: var(--on-accent);
   font-weight: 700; text-decoration: none;
-  box-shadow: 0 10px 30px -12px rgba(94, 230, 168, .7);
+  box-shadow: 0 10px 30px -14px rgba(245, 196, 81, .6);
   will-change: transform;
   transition: transform .35s var(--ease);
 }
@@ -315,14 +308,14 @@ button { font: inherit; color: inherit; }
 }
 .card:hover { border-color: var(--line-hi); }
 .card.tilting { transition: transform .08s linear, border-color .3s; }
-.media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0b1510; border-bottom: 1px solid var(--line); }
+.media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--line); }
 .media-in { position: absolute; inset: 0; transform: scale(1.14); will-change: transform; }
 .media-in img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .glare {
   position: absolute; left: 0; top: 0; z-index: 2;
   width: 340px; height: 340px; margin: -170px 0 0 -170px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(200, 255, 228, .22), rgba(200, 255, 228, 0));
+  background: radial-gradient(closest-side, rgba(255, 236, 190, .16), rgba(255, 236, 190, 0));
   opacity: 0; pointer-events: none;
   transition: opacity .3s ease;
   will-change: transform, opacity;
@@ -416,7 +409,7 @@ button { font: inherit; color: inherit; }
       <img class="avatar" src="img/avatar.webp" width="64" height="64" alt="Foto de Pedro Monteiro" fetchpriority="high">
       <div class="who">
         <p class="name">Pedro Monteiro</p>
-        <p class="role">Applied AI Engineer · Goiânia, BR</p>
+        <p class="role"><span>Applied AI Engineer</span> <span>· Goiânia, BR</span></p>
       </div>
     </div>
     <p class="status"><i aria-hidden="true"></i>Disponível para oportunidades</p>
@@ -514,7 +507,7 @@ var PROJECTS = [
     title: 'Puxa Time',
     desc: 'App para sortear times, feito em React Native.',
     category: 'App', year: '', link: 'https://puxatime.vercel.app', cta: 'Sortear times',
-    device: 'phone', hue: 205
+    device: 'phone', hue: 42
   },
   {
     title: 'imgringo.dev',
@@ -559,7 +552,7 @@ function phoneCSS(p) {
     : '<div class="phone-scr"><div class="ph-hero"></div><div class="ph-chips"><i></i><i></i><i></i></div>' +
       '<div class="ph-row"><b></b><span><i></i><i></i></span></div><div class="ph-row"><b></b><span><i></i><i></i></span></div>' +
       '<div class="ph-row"><b></b><span><i></i><i></i></span></div></div>';
-  return '<div class="pv pv-phone" style="--h:' + (p.hue || 152) + '" aria-hidden="true"><div class="phone"' + (p.img ? ' style="aspect-ratio:' + p.w + ' / ' + p.h + '"' : '') + '>' + screen + '</div></div>';
+  return '<div class="pv pv-phone" style="--h:' + (p.hue || 42) + '" aria-hidden="true"><div class="phone"' + (p.img ? ' style="aspect-ratio:' + p.w + ' / ' + p.h + '"' : '') + '>' + screen + '</div></div>';
 }
 function previewCSS(hue) {
   return '<div class="pv" style="--h:' + hue + '" aria-hidden="true"><div class="pv-win"><div class="pv-dots"><i></i><i></i><i></i></div>' +
